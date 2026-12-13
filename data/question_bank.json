@@ -1,0 +1,777 @@
+{
+  "coding_problems": [
+    {
+      "category": "Coding",
+      "difficulty": "easy",
+      "id": "code-easy-1",
+      "max_score": 10,
+      "prompt": "Sum of array.\nInput: first line contains n, second line contains n space-separated integers.\nOutput: print the sum of the integers.\nSample input:\n5\n1 2 3 4 5\nSample output:\n15",
+      "starter_code": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # your code here\n\nsolve()\n",
+      "tests": [
+        {
+          "input": "4\n10 20 30 40\n",
+          "expected": "100"
+        },
+        {
+          "expected": "0",
+          "input": "3\n-1 0 1\n"
+        },
+        {
+          "expected": "42",
+          "input": "1\n42\n"
+        }
+      ]
+    },
+    {
+      "category": "Coding",
+      "difficulty": "easy",
+      "id": "code-easy-2",
+      "max_score": 10,
+      "prompt": "Palindrome check.\nInput: a single line containing a string (letters only, may be mixed case).\nOutput: print YES if the string is a palindrome ignoring case, otherwise print NO.\nSample input:\nMadam\nSample output:\nYES",
+      "starter_code": "import sys\n\ndef solve():\n    s = sys.stdin.read().strip()\n    # your code here\n\nsolve()\n",
+      "tests": [
+        {
+          "expected": "YES",
+          "input": "Madam\n"
+        },
+        {
+          "expected": "NO",
+          "input": "hello\n"
+        },
+        {
+          "expected": "YES",
+          "input": "RaceCar\n"
+        }
+      ]
+    },
+    {
+      "category": "Coding",
+      "difficulty": "medium",
+      "id": "code-medium-1",
+      "max_score": 10,
+      "prompt": "Second largest distinct number.\nInput: first line contains n, second line contains n space-separated integers.\nOutput: print the second largest distinct value, or -1 if it does not exist.\nSample input:\n5\n10 20 20 8 15\nSample output:\n15",
+      "starter_code": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # your code here\n\nsolve()\n",
+      "tests": [
+        {
+          "input": "6\n5 5 9 9 2 7\n",
+          "expected": "7"
+        },
+        {
+          "expected": "-1",
+          "input": "3\n7 7 7\n"
+        },
+        {
+          "expected": "-2",
+          "input": "4\n-5 -1 -9 -2\n"
+        }
+      ]
+    },
+    {
+      "category": "Coding",
+      "difficulty": "medium",
+      "id": "code-medium-2",
+      "max_score": 10,
+      "prompt": "Fibonacci sequence.\nInput: a single integer n (n >= 1).\nOutput: print the first n Fibonacci numbers starting from 0, separated by a single space.\nSample input:\n7\nSample output:\n0 1 1 2 3 5 8",
+      "starter_code": "import sys\n\ndef solve():\n    n = int(sys.stdin.read().strip() or 0)\n    # your code here\n\nsolve()\n",
+      "tests": [
+        {
+          "expected": "0 1 1 2 3 5 8",
+          "input": "7\n"
+        },
+        {
+          "expected": "0",
+          "input": "1\n"
+        },
+        {
+          "expected": "0 1 1 2 3 5 8 13 21 34",
+          "input": "10\n"
+        }
+      ]
+    },
+    {
+      "category": "Coding",
+      "difficulty": "hard",
+      "id": "code-hard-1",
+      "max_score": 10,
+      "prompt": "Two sum indices.\nInput: first line contains n, second line contains n space-separated integers, third line contains the target.\nOutput: print two 0-based indices i j (i < j) such that nums[i] + nums[j] equals the target. Exactly one valid pair exists in the tests. If none exists, print -1 -1.\nSample input:\n4\n2 7 11 15\n9\nSample output:\n0 1",
+      "starter_code": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # your code here\n\nsolve()\n",
+      "tests": [
+        {
+          "expected": "0 1",
+          "input": "4\n2 7 11 15\n9\n"
+        },
+        {
+          "expected": "1 2",
+          "input": "5\n3 2 4 8 1\n6\n"
+        },
+        {
+          "expected": "1 2",
+          "input": "3\n-1 -2 -3\n-5\n"
+        }
+      ]
+    }
+  ],
+  "comment": "Question bank for the Tech Interviewer Agent. Every candidate gets the same fixed round plan selected from this bank (guardrail: consistency). Rubric points and keywords are used only by the grader and are NEVER sent to the candidate. Coding problems use stdin/stdout style: the candidate writes a full Python program that reads input() and prints the answer.",
+  "questions": [
+    {
+      "category": "DSA",
+      "difficulty": "easy",
+      "follow_up": "If you need to insert elements frequently at the beginning, which one wins and why?",
+      "id": "dsa-easy-1",
+      "max_score": 10,
+      "prompt": "What is the difference between an array and a linked list? When would you prefer one over the other?",
+      "rubric": [
+        {
+          "point": "Array stores elements in contiguous memory, linked list uses nodes with pointers"
+        },
+        {
+          "point": "Array gives O(1) random access by index, linked list access is O(n)"
+        },
+        {
+          "point": "Insertion/deletion in the middle is cheaper in a linked list, costly shifting in an array"
+        },
+        {
+          "point": "Gives a sensible use case for each"
+        }
+      ]
+    },
+    {
+      "category": "DSA",
+      "difficulty": "easy",
+      "follow_up": "What goes wrong if you run binary search on an unsorted array?",
+      "id": "dsa-easy-2",
+      "max_score": 10,
+      "prompt": "Explain binary search. What condition must the data satisfy, and what is its time complexity?",
+      "rubric": [
+        {
+          "point": "Data must be sorted"
+        },
+        {
+          "point": "Compares with the middle element and discards half the search space each step"
+        },
+        {
+          "point": "Time complexity O(log n)"
+        },
+        {
+          "point": "Mentions low/high pointers or iterative/recursive implementation"
+        }
+      ]
+    },
+    {
+      "category": "DSA",
+      "difficulty": "easy",
+      "follow_up": "How would you implement a queue using two stacks?",
+      "id": "dsa-easy-3",
+      "max_score": 10,
+      "prompt": "What is the difference between a stack and a queue? Give one real use case of each.",
+      "rubric": [
+        {
+          "point": "Stack is LIFO (last in first out)"
+        },
+        {
+          "point": "Queue is FIFO (first in first out)"
+        },
+        {
+          "point": "Stack use case e.g. undo, function calls, bracket matching"
+        },
+        {
+          "point": "Queue use case e.g. task scheduling, BFS, print queue"
+        }
+      ]
+    },
+    {
+      "category": "DSA",
+      "difficulty": "medium",
+      "follow_up": "Why can hash map lookup degrade to O(n) in the worst case?",
+      "id": "dsa-medium-1",
+      "max_score": 10,
+      "prompt": "How does a hash map work internally? What is a collision and how is it handled?",
+      "rubric": [
+        {
+          "point": "Hash function converts key to an index in a bucket array"
+        },
+        {
+          "point": "Collision = two keys map to the same index"
+        },
+        {
+          "point": "Handled by chaining (linked list per bucket) or open addressing / probing"
+        },
+        {
+          "point": "Average O(1) lookup, worst case degrades; resizing/rehashing when load factor grows"
+        }
+      ]
+    },
+    {
+      "category": "DSA",
+      "difficulty": "medium",
+      "follow_up": "How would your approach change if the array was not sorted?",
+      "id": "dsa-medium-2",
+      "max_score": 10,
+      "prompt": "Given a sorted array, how would you check if two numbers sum to a target in O(n) time instead of O(n^2)? Explain your approach.",
+      "rubric": [
+        {
+          "point": "Two pointers, one at each end"
+        },
+        {
+          "point": "If sum is too small move left pointer right; too big move right pointer left"
+        },
+        {
+          "point": "Works because the array is sorted, so moving pointers changes sum predictably"
+        },
+        {
+          "point": "O(n) time, O(1) extra space"
+        }
+      ]
+    },
+    {
+      "category": "DSA",
+      "difficulty": "medium",
+      "follow_up": "Which one would you pick for sorting a linked list, and why?",
+      "id": "dsa-medium-3",
+      "max_score": 10,
+      "prompt": "Compare merge sort and quick sort: approach, average and worst-case time complexity, and extra space.",
+      "rubric": [
+        {
+          "point": "Both are divide and conquer"
+        },
+        {
+          "point": "Merge sort O(n log n) in all cases, needs O(n) extra space"
+        },
+        {
+          "point": "Quick sort average O(n log n), worst O(n^2) with bad pivot choice"
+        },
+        {
+          "point": "Quick sort is in-place (low extra space); merge sort is stable"
+        }
+      ]
+    },
+    {
+      "category": "DSA",
+      "difficulty": "hard",
+      "follow_up": "Give one concrete problem where sliding window is the right tool and walk through it briefly.",
+      "id": "dsa-hard-1",
+      "max_score": 10,
+      "prompt": "Explain the sliding window technique. For which kind of problems does it work, and when does it fail?",
+      "rubric": [
+        {
+          "point": "Maintains a window over a contiguous subarray/substring, expanding and shrinking pointers"
+        },
+        {
+          "point": "Avoids recomputing from scratch, bringing O(n^2) down to O(n)"
+        },
+        {
+          "point": "Works when the property is monotonic as the window grows/shrinks (e.g. positive numbers)"
+        },
+        {
+          "point": "Fails e.g. with negative numbers for sum-based windows, where shrinking may not reduce the sum"
+        }
+      ]
+    },
+    {
+      "category": "DSA",
+      "difficulty": "hard",
+      "follow_up": "For Fibonacci, what are the time and space complexities with memoization versus plain recursion?",
+      "id": "dsa-hard-2",
+      "max_score": 10,
+      "prompt": "What makes a problem suitable for dynamic programming? Compare memoization and tabulation.",
+      "rubric": [
+        {
+          "point": "Overlapping subproblems"
+        },
+        {
+          "point": "Optimal substructure"
+        },
+        {
+          "point": "Memoization is top-down recursion + cache"
+        },
+        {
+          "point": "Tabulation is bottom-up table filling, usually avoids recursion overhead/stack risk"
+        }
+      ]
+    },
+    {
+      "category": "DSA",
+      "difficulty": "hard",
+      "follow_up": "When would you prefer DFS over BFS in practice?",
+      "id": "dsa-hard-3",
+      "max_score": 10,
+      "prompt": "Compare BFS and DFS on a graph. Which one finds the shortest path in an unweighted graph, and why?",
+      "rubric": [
+        {
+          "point": "BFS explores level by level using a queue"
+        },
+        {
+          "point": "DFS goes deep first using a stack or recursion"
+        },
+        {
+          "point": "BFS finds shortest path in unweighted graphs because it visits nodes in increasing distance order"
+        },
+        {
+          "point": "Both are O(V + E); weighted graphs need Dijkstra instead"
+        }
+      ]
+    },
+    {
+      "category": "DBMS",
+      "difficulty": "easy",
+      "follow_up": "Can a table have more than one foreign key? Give an example.",
+      "id": "dbms-1",
+      "max_score": 10,
+      "prompt": "What is the difference between a primary key and a foreign key?",
+      "rubric": [
+        {
+          "point": "Primary key uniquely identifies each row in its own table"
+        },
+        {
+          "point": "Primary key cannot be NULL"
+        },
+        {
+          "point": "Foreign key references the primary key of another table"
+        },
+        {
+          "point": "Foreign key enforces referential integrity between tables"
+        }
+      ]
+    },
+    {
+      "category": "DBMS",
+      "difficulty": "medium",
+      "follow_up": "When would you deliberately denormalize a table?",
+      "id": "dbms-2",
+      "max_score": 10,
+      "prompt": "What is normalization? Briefly explain 1NF, 2NF and 3NF and the problem each one solves.",
+      "rubric": [
+        {
+          "point": "Normalization reduces redundancy and update anomalies"
+        },
+        {
+          "point": "1NF: atomic values, no repeating groups"
+        },
+        {
+          "point": "2NF: no partial dependency on part of a composite key"
+        },
+        {
+          "point": "3NF: no transitive dependency on non-key attributes"
+        }
+      ]
+    },
+    {
+      "category": "DBMS",
+      "difficulty": "medium",
+      "follow_up": "In a bank transfer example, what breaks if atomicity is missing?",
+      "id": "dbms-3",
+      "max_score": 10,
+      "prompt": "Explain the ACID properties of a database transaction with a small example.",
+      "rubric": [
+        {
+          "point": "Atomicity: all operations succeed or none do"
+        },
+        {
+          "point": "Consistency: database moves from one valid state to another"
+        },
+        {
+          "point": "Isolation: concurrent transactions do not interfere"
+        },
+        {
+          "point": "Durability: committed data survives crashes"
+        }
+      ]
+    },
+    {
+      "category": "DBMS",
+      "difficulty": "medium",
+      "follow_up": "On which columns would you avoid creating an index?",
+      "id": "dbms-4",
+      "max_score": 10,
+      "prompt": "What is a database index? Why does it speed up reads, and what is the cost?",
+      "rubric": [
+        {
+          "point": "Index is a data structure (commonly B-tree) mapping column values to row locations"
+        },
+        {
+          "point": "Avoids full table scan, lookup becomes logarithmic"
+        },
+        {
+          "point": "Costs extra storage"
+        },
+        {
+          "point": "Slows down writes because the index must be updated on insert/update/delete"
+        }
+      ]
+    },
+    {
+      "category": "DBMS",
+      "difficulty": "easy",
+      "follow_up": "How would you find customers who have never placed an order using a JOIN?",
+      "id": "dbms-5",
+      "max_score": 10,
+      "prompt": "Explain INNER JOIN and LEFT JOIN with an example.",
+      "rubric": [
+        {
+          "point": "INNER JOIN returns only rows matching in both tables"
+        },
+        {
+          "point": "LEFT JOIN returns all rows from the left table"
+        },
+        {
+          "point": "Unmatched right-side columns come back as NULL in a LEFT JOIN"
+        },
+        {
+          "point": "Gives a concrete example (e.g. students and courses)"
+        }
+      ]
+    },
+    {
+      "category": "DBMS",
+      "difficulty": "medium",
+      "follow_up": "For an e-commerce orders system, which would you pick and why?",
+      "id": "dbms-6",
+      "max_score": 10,
+      "prompt": "When would you choose a NoSQL database over a relational database, and when would you not?",
+      "rubric": [
+        {
+          "point": "NoSQL suits flexible/evolving schema and document-style data"
+        },
+        {
+          "point": "NoSQL scales horizontally more easily for very large write loads"
+        },
+        {
+          "point": "Relational is better when strong consistency, transactions and complex joins matter"
+        },
+        {
+          "point": "Mentions trade-offs rather than one being universally better"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "easy",
+      "follow_up": "Why can multithreading make a program harder to debug?",
+      "id": "os-1",
+      "max_score": 10,
+      "prompt": "What is the difference between a process and a thread?",
+      "rubric": [
+        {
+          "point": "Process has its own memory space; threads share the process memory"
+        },
+        {
+          "point": "Thread creation/context switch is cheaper than process"
+        },
+        {
+          "point": "A crash in one thread can bring down the whole process; processes are isolated"
+        },
+        {
+          "point": "Threads need synchronization for shared data"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "Give a real-life analogy of a deadlock.",
+      "id": "os-2",
+      "max_score": 10,
+      "prompt": "What is a deadlock? State the conditions required for it and one way to prevent it.",
+      "rubric": [
+        {
+          "point": "Processes wait forever for resources held by each other (circular wait)"
+        },
+        {
+          "point": "Mutual exclusion and hold-and-wait"
+        },
+        {
+          "point": "No preemption"
+        },
+        {
+          "point": "Prevention e.g. lock ordering, timeouts, or avoiding hold-and-wait"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "What is thrashing and why does it slow a system down?",
+      "id": "os-3",
+      "max_score": 10,
+      "prompt": "What is virtual memory and why is paging useful?",
+      "rubric": [
+        {
+          "point": "Gives each process the illusion of a large private address space"
+        },
+        {
+          "point": "Memory split into fixed-size pages mapped to physical frames"
+        },
+        {
+          "point": "Pages can be swapped to disk when RAM is full (page fault handling)"
+        },
+        {
+          "point": "Provides isolation/protection between processes"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "easy",
+      "follow_up": "What happens if the Round Robin time quantum is extremely small?",
+      "id": "os-4",
+      "max_score": 10,
+      "prompt": "Compare FCFS and Round Robin CPU scheduling. Which is better for interactive systems and why?",
+      "rubric": [
+        {
+          "point": "FCFS runs processes in arrival order to completion"
+        },
+        {
+          "point": "Round Robin gives each process a fixed time quantum in turn"
+        },
+        {
+          "point": "FCFS can cause convoy effect / long waiting behind a long job"
+        },
+        {
+          "point": "Round Robin gives better response time for interactive systems"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "Give an example where a counting semaphore fits better than a mutex.",
+      "id": "os-5",
+      "max_score": 10,
+      "prompt": "What is the difference between a mutex and a semaphore?",
+      "rubric": [
+        {
+          "point": "Mutex is a lock owned by one thread at a time"
+        },
+        {
+          "point": "Semaphore is a counter allowing up to N threads"
+        },
+        {
+          "point": "Only the owner can release a mutex; semaphore can be signalled by another thread"
+        },
+        {
+          "point": "Mutex for mutual exclusion, semaphore for signalling/resource pools"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "easy",
+      "follow_up": "Why does a file download need TCP rather than UDP?",
+      "id": "net-1",
+      "max_score": 10,
+      "prompt": "Compare TCP and UDP. Give one use case where UDP is the better choice.",
+      "rubric": [
+        {
+          "point": "TCP is connection-oriented and reliable (acknowledgements, retransmission, ordering)"
+        },
+        {
+          "point": "UDP is connectionless with no delivery guarantee"
+        },
+        {
+          "point": "UDP has lower overhead/latency"
+        },
+        {
+          "point": "UDP use case e.g. live streaming, gaming, DNS, VoIP"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "easy",
+      "follow_up": "What happens during the TLS handshake, in simple words?",
+      "id": "net-2",
+      "max_score": 10,
+      "prompt": "What is the difference between HTTP and HTTPS? What does the 'S' add?",
+      "rubric": [
+        {
+          "point": "HTTPS encrypts data using TLS/SSL"
+        },
+        {
+          "point": "Protects against eavesdropping and tampering (man-in-the-middle)"
+        },
+        {
+          "point": "Certificates verify the server's identity"
+        },
+        {
+          "point": "HTTP sends data in plain text"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "Why does DNS mostly use UDP instead of TCP?",
+      "id": "net-3",
+      "max_score": 10,
+      "prompt": "What does DNS do, and what roughly happens when your browser resolves a domain name?",
+      "rubric": [
+        {
+          "point": "DNS translates domain names to IP addresses"
+        },
+        {
+          "point": "Browser/OS checks local cache first"
+        },
+        {
+          "point": "Query goes to a recursive resolver, then root/TLD/authoritative servers"
+        },
+        {
+          "point": "Result is cached with a TTL"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "If REST is stateless, how does login usually work in a REST API?",
+      "id": "net-4",
+      "max_score": 10,
+      "prompt": "What does it mean that REST APIs are stateless, and why is that useful?",
+      "rubric": [
+        {
+          "point": "Server stores no client session state between requests"
+        },
+        {
+          "point": "Each request carries all needed information (e.g. auth token)"
+        },
+        {
+          "point": "Any server instance can handle any request, so it scales horizontally"
+        },
+        {
+          "point": "Uses standard HTTP methods and status codes"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "At which layer does a router mainly operate, and at which layer does a switch operate?",
+      "id": "net-5",
+      "max_score": 10,
+      "prompt": "Name the layers of the TCP/IP model and give one protocol or responsibility for each layer.",
+      "rubric": [
+        {
+          "point": "Application layer: HTTP, DNS, SMTP"
+        },
+        {
+          "point": "Transport layer: TCP/UDP, ports, reliability"
+        },
+        {
+          "point": "Internet layer: IP, routing, addressing"
+        },
+        {
+          "point": "Link/network access layer: Ethernet, Wi-Fi, frames, MAC"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "easy",
+      "follow_up": "How is encapsulation different from abstraction?",
+      "id": "oop-1",
+      "max_score": 10,
+      "prompt": "What is encapsulation in OOP and why is it useful?",
+      "rubric": [
+        {
+          "point": "Bundling data and methods together in a class"
+        },
+        {
+          "point": "Hiding internal state, exposing a controlled interface (private fields, getters/setters)"
+        },
+        {
+          "point": "Protects invariants / prevents invalid state"
+        },
+        {
+          "point": "Internal implementation can change without breaking callers"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "Give an example where inheritance is still the right choice.",
+      "id": "oop-2",
+      "max_score": 10,
+      "prompt": "Compare inheritance and composition. Why do many guidelines say 'prefer composition over inheritance'?",
+      "rubric": [
+        {
+          "point": "Inheritance is an is-a relationship, subclass extends base class"
+        },
+        {
+          "point": "Composition is a has-a relationship, object contains other objects"
+        },
+        {
+          "point": "Inheritance creates tight coupling and fragile hierarchies"
+        },
+        {
+          "point": "Composition is more flexible: swap parts at runtime, mix behaviours"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "easy",
+      "follow_up": "How does polymorphism reduce if-else chains in code?",
+      "id": "oop-3",
+      "max_score": 10,
+      "prompt": "Explain polymorphism with a small example. Distinguish method overloading from method overriding.",
+      "rubric": [
+        {
+          "point": "Same interface, different behaviour depending on the object"
+        },
+        {
+          "point": "Overriding: subclass redefines a parent method (runtime polymorphism)"
+        },
+        {
+          "point": "Overloading: same name, different parameters (compile-time)"
+        },
+        {
+          "point": "Concrete example e.g. Shape.draw() for Circle and Square"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "In Python, how do you usually achieve interface-like behaviour?",
+      "id": "oop-4",
+      "max_score": 10,
+      "prompt": "What is the difference between an abstract class and an interface?",
+      "rubric": [
+        {
+          "point": "Interface defines a contract of methods without (mostly) implementation"
+        },
+        {
+          "point": "Abstract class can have shared implementation and state/fields"
+        },
+        {
+          "point": "A class can implement multiple interfaces but extend one class (in Java/C#-style languages)"
+        },
+        {
+          "point": "Interface for capability (can-do), abstract class for shared base (is-a)"
+        }
+      ]
+    },
+    {
+      "category": "Core CS",
+      "difficulty": "medium",
+      "follow_up": "Can you name one more SOLID principle and explain it briefly?",
+      "id": "oop-5",
+      "max_score": 10,
+      "prompt": "Explain the Single Responsibility Principle with an example of a class that violates it and how you would fix it.",
+      "rubric": [
+        {
+          "point": "A class should have only one reason to change"
+        },
+        {
+          "point": "Example of violation e.g. a User class that also sends email and writes to DB"
+        },
+        {
+          "point": "Fix by splitting into focused classes/services"
+        },
+        {
+          "point": "Benefit: easier testing and maintenance, less coupling"
+        }
+      ]
+    }
+  ]
+}

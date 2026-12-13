@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Interviewer Agent — Candidate</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+</head>
+<body>
+<header>
+  <h1>Tech Interviewer Agent</h1>
+  <nav><a href="/">Candidate</a><a href="/panel">Panel view</a></nav>
+</header>
+<main>
+  <!-- Stage progress: Profile -> DSA -> Core CS -> Coding -> Done -->
+  <ol class="stepper" id="stepper">
+    <li data-step="profile"><span class="step-num">1</span>Profile</li>
+    <li data-step="dsa"><span class="step-num">2</span>DSA</li>
+    <li data-step="core"><span class="step-num">3</span>DBMS &amp; Core CS</li>
+    <li data-step="coding"><span class="step-num">4</span>Coding</li>
+    <li data-step="done"><span class="step-num">5</span>Done</li>
+  </ol>
+
+  <!-- Stage 01: candidate profile -->
+  <section class="card" id="profile-card">
+    <div class="meta">Stage 1 of 5 · Candidate profile</div>
+    <h2>Technical round — Fresher SDE</h2>
+    <p>The round has fixed stages: DSA, DBMS &amp; core CS, then coding.
+       Every candidate gets the same questions and the same scoring rubric.
+       A human panel takes the final hiring decision.</p>
+    <div class="note">
+      <strong>Before you start — please read</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.6">
+        <li><b>One attempt only:</b> each email can take this interview
+            once. Use your correct email.</li>
+        <li><b>Stay on this tab:</b> leaving the interview tab is
+            counted and flagged for the hiring panel.</li>
+        <li><b>Type your own answers:</b> copy-paste is disabled in the
+            answer boxes and the code editor.</li>
+        <li><b>Every question is timed:</b> 3 minutes for an answer,
+            2 minutes for the follow-up, 15 minutes for coding. When
+            time ends, your answer submits automatically and the next
+            question appears.</li>
+        <li><b>Follow-up question:</b> after each answer, the agent asks
+            one follow-up based on what you wrote. Answer it in your
+            own words.</li>
+        <li><b>Coding:</b> you can write code in Python, JavaScript or
+            C++. Hidden tests check your solution; you will see only
+            how many tests passed.</li>
+        <li><b>Do not refresh or close this page</b> during the
+            interview, and keep a stable internet connection.</li>
+        <li><b>Your score is not shown here.</b> The panel reviews your
+            scorecard and takes the final hiring decision.</li>
+      </ul>
+    </div>
+    <label for="name">Full name</label>
+    <input id="name" autocomplete="name">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email">
+    <label for="college">College</label>
+    <input id="college">
+    <button id="start-btn">Start interview</button>
+    <p class="error" id="profile-error"></p>
+  </section>
+
+  <!-- Stages 02-04: questions -->
+  <section class="card" id="question-card" hidden>
+    <div class="meta" id="stage-label"></div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="meta" id="progress-label"></div>
+    <div class="timer" id="timer-label"></div>
+    <p class="error" id="integrity-warning"></p>
+    <p class="prompt" id="prompt"></p>
+
+    <div id="concept-area">
+      <label for="answer">Your answer</label>
+      <textarea id="answer" placeholder="Explain in your own words..."></textarea>
+      <button id="answer-btn">Submit answer</button>
+      <div class="followup" id="followup-box" hidden>
+        <div class="meta">Follow-up question</div>
+        <p class="prompt" id="followup-text"></p>
+        <div class="timer" id="followup-timer-label"></div>
+        <label for="followup-answer">Your answer</label>
+        <textarea id="followup-answer"></textarea>
+        <button id="followup-btn">Submit and continue</button>
+      </div>
+    </div>
+
+    <div id="coding-area" hidden>
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="python">Python</option>
+        <option value="javascript">JavaScript</option>
+        <option value="cpp">C++</option>
+      </select>
+      <label>Your solution (reads stdin, prints stdout)</label>
+      <textarea id="code"></textarea>
+      <button class="secondary" id="run-btn">Run tests</button>
+      <button id="submit-code-btn">Submit solution</button>
+      <p class="result" id="run-result"></p>
+    </div>
+    <p class="error" id="question-error"></p>
+  </section>
+
+  <!-- Stage 05: done (scorecard goes to the panel, not the candidate) -->
+  <section class="card" id="done-card" hidden>
+    <div class="meta">Stage 5 of 5 · Scorecard</div>
+    <h2>Interview complete</h2>
+    <p>Thank you. Your answers and code have been scored against the rubric
+       and sent to the interview panel. The final hiring decision is taken
+       by the human panel.</p>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="/static/candidate.js"></script>
+</body>
+</html>

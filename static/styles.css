@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0; background: #f4f6f8; color: #1c2733;
+}
+header {
+  background: #123a5f; color: #fff; padding: 16px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+header h1 { font-size: 20px; margin: 0; }
+header nav a { color: #cfe3f5; margin-left: 16px; text-decoration: none; font-size: 14px; }
+main { max-width: 860px; margin: 28px auto; padding: 0 16px 48px; }
+.card {
+  background: #fff; border: 1px solid #dde3e8; border-radius: 10px;
+  padding: 24px; margin-bottom: 20px;
+}
+label { display: block; font-size: 14px; margin: 14px 0 6px; font-weight: 600; }
+input, textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid #c4ced6;
+  border-radius: 6px; font-size: 15px; font-family: inherit;
+}
+textarea { min-height: 140px; resize: vertical; }
+button {
+  background: #1668b4; color: #fff; border: 0; border-radius: 6px;
+  padding: 11px 22px; font-size: 15px; cursor: pointer; margin-top: 18px;
+}
+button.secondary { background: #e8eef3; color: #123a5f; margin-right: 10px; }
+button:disabled { opacity: .55; cursor: wait; }
+.meta { color: #5a6b7a; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.prompt { white-space: pre-wrap; font-size: 16px; line-height: 1.55; margin: 10px 0 4px; }
+.progress-wrap { background: #dde3e8; border-radius: 99px; height: 8px; margin: 10px 0 4px; }
+.progress-bar { background: #1668b4; height: 8px; border-radius: 99px; transition: width .3s; }
+.followup { background: #fff8e6; border: 1px solid #f0d48a; border-radius: 8px; padding: 14px 16px; margin-top: 18px; }
+.result { font-weight: 600; margin-top: 14px; }
+.error { color: #b3261e; margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e3e8ec; }
+th { color: #5a6b7a; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.badge { padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+.badge.hire { background: #dcf2e3; color: #14632f; }
+.badge.hold { background: #fdf0d0; color: #7a5a00; }
+.badge.reject { background: #fbe3e1; color: #8f1d17; }
+.skill { margin: 18px 0; }
+.skill-head { display: flex; justify-content: space-between; font-weight: 600; }
+.skill .progress-wrap { margin-top: 6px; }
+.evidence { color: #42536a; font-size: 14px; margin: 6px 0 0; padding-left: 18px; }
+.note { background: #eef4fa; border: 1px solid #c9dcee; border-radius: 8px; padding: 14px 16px; }
+pre.code { background: #0f2233; color: #d7e6f2; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.CodeMirror { border: 1px solid #c4ced6; border-radius: 6px; height: 300px; font-size: 14px; }
+a { color: #1668b4; }
+
+/* Stage stepper (candidate page): Profile -> DSA -> Core CS -> Coding -> Done */
+.stepper {
+  display: flex; list-style: none; margin: 0 0 20px; padding: 0;
+  background: #fff; border: 1px solid #dde3e8; border-radius: 10px;
+  overflow: hidden;
+}
+.stepper li {
+  flex: 1; text-align: center; padding: 12px 4px; font-size: 13px;
+  font-weight: 600; color: #8496a7; border-bottom: 3px solid transparent;
+}
+.stepper li .step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%; margin-right: 6px;
+  background: #e8eef3; color: #5a6b7a; font-size: 12px;
+}
+.stepper li.active { color: #123a5f; border-bottom-color: #1668b4; }
+.stepper li.active .step-num { background: #1668b4; color: #fff; }
+.stepper li.done { color: #14632f; }
+.stepper li.done .step-num { background: #dcf2e3; color: #14632f; }
+@media (max-width: 560px) {
+  .stepper li { font-size: 11px; }
+  .stepper li .step-num { display: none; }
+}
+
+/* Colour-coded score bars: green >= 70, amber 50-69, red < 50 */
+.progress-bar.bar-good { background: #1e9e52; }
+.progress-bar.bar-mid { background: #e0a100; }
+.progress-bar.bar-low { background: #d64541; }
+.overall-block {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  background: #eef4fa; border: 1px solid #c9dcee; border-radius: 8px;
+  padding: 16px 18px; margin: 16px 0 6px;
+}
+.overall-score { font-size: 34px; font-weight: 800; color: #123a5f; }
+.overall-block .progress-wrap { flex: 1; min-width: 160px; height: 12px; }
+.overall-block .progress-bar { height: 12px; }
+.badge.big { font-size: 15px; padding: 6px 16px; }
+.badge.demo { background: #e6e0f5; color: #4b3485; margin-left: 8px; }
+a.button-link {
+  display: inline-block; background: #1668b4; color: #fff;
+  text-decoration: none; border-radius: 6px; padding: 10px 18px;
+  font-size: 14px; font-weight: 600; margin-top: 16px;
+}
+a.button-link.secondary { background: #e8eef3; color: #123a5f; }
+
+/* Per-question countdown on the candidate page. */
+.timer { font-weight: 600; margin-top: 8px; }
+.timer.low { color: #b3261e; }
+
+/* Loading spinner shown inside a button while a request runs. */
+.spinner {
+  display: inline-block; width: 14px; height: 14px; margin-right: 8px;
+  vertical-align: -2px; border: 2px solid rgba(255,255,255,.45);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+button.secondary .spinner {
+  border-color: rgba(18,58,95,.3); border-top-color: #123a5f;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

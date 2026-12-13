@@ -1,0 +1,9 @@
+# Keep the image small and free of local state/secrets.
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.db
+.env
+.git/
+tests/

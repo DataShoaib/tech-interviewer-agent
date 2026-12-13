@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Interviewer Agent — Panel</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <h1>Tech Interviewer Agent — Panel view</h1>
+  <nav><a href="/">Candidate</a><a href="/panel">Panel view</a><a href="/panel-logout">Log out</a></nav>
+</header>
+<main>
+  <section class="card">
+    <h2>Candidate sessions</h2>
+    <p>Scores are rubric-based recommendations. The final hiring decision
+       stays with the human panel.</p>
+    <table>
+      <thead>
+        <tr><th>Candidate</th><th>College</th><th>Status</th>
+            <th>Overall</th><th>Recommendation</th><th></th></tr>
+      </thead>
+      <tbody id="sessions-body">
+        <tr><td colspan="6">Loading...</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card" id="detail-card" hidden>
+    <h2 id="detail-title"></h2>
+    <div id="detail-body"></div>
+  </section>
+</main>
+<script src="/static/panel.js"></script>
+</body>
+</html>

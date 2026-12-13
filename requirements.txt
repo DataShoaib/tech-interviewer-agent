@@ -1,0 +1,12 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+# Loads a local .env file at startup (local development only;
+# real host env vars always take precedence over .env values).
+python-dotenv>=1.0
+litellm>=1.40
+# PostgreSQL driver — only used when DATABASE_URL is set.
+# The [binary] extra ships prebuilt wheels, no compiler needed.
+psycopg[binary]>=3.1
+pytest>=8.0
+httpx>=0.27
